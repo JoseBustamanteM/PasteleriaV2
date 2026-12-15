@@ -1,6 +1,16 @@
 import { Injectable, signal } from '@angular/core';
-import { createClient, SupabaseClient, User } from '@supabase/supabase-js';
+import { createClient, SupabaseClient, User, isAuthRetryableFetchError } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment';
+
+// true si el error es por falta de conexión (no por credenciales o sesión inválida).
+// Chrome dice "Failed to fetch", Safari "Load failed" y Firefox "NetworkError...".
+export function esErrorDeConexion(err: any): boolean {
+  if (isAuthRetryableFetchError(err)) return true;
+  const msg = String(err?.message ?? err ?? '');
+  return /failed to fetch|load failed|networkerror|network request failed/i.test(msg);
+}
+
+export const esperar = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 @Injectable({
   providedIn: 'root'
