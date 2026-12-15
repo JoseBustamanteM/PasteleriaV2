@@ -223,14 +223,13 @@ async cargarClientes() {
       return `${p.icono ?? '•'} *${p.nombre}*${precio}`;
     });
 
-    // Mensaje corto, sin líneas en blanco: saludo, lo disponible con su valor, oferta y cierre
+    // Mensaje corto, sin líneas en blanco: saludo, lo disponible con su valor y la oferta
     this.mensaje.set(lineas.length
       ? [
           '¡Hola! Espero que estés muy bien 😊',
           'Te cuento que hoy tengo disponible:',
           ...lineas,
           'Si gustas te guardo la cantidad que desees.',
-          'Combustible dulce para el turno de noche 🌙⛽',
         ].join('\n')
       : '');
     this.mensajeEditado.set(false);
