@@ -214,7 +214,7 @@ async cargarClientes() {
   }
 
   // Arma el texto a partir de los productos marcados.
-  // Lo habitual es un solo producto por día: el mensaje pregunta solo cuántos quieren.
+  // Lo habitual es un solo producto por día.
   generarMensaje() {
     const elegidos = this.productos().filter(p => this.productosDelDia().has(p.id));
     // *texto* sale en negrita en WhatsApp
@@ -223,27 +223,15 @@ async cargarClientes() {
       return `${p.icono ?? '•'} *${p.nombre}*${precio}`;
     });
 
-    let cuerpo: string[] = [];
-    if (elegidos.length === 1) {
-      cuerpo = [
-        'Te cuento que hoy tengo disponible:',
-        '',
-        lineas[0],
-        '',
-        '¿Te guardo uno? Respóndeme con la cantidad que quieres y te lo dejo apartado.',
-      ];
-    } else if (elegidos.length > 1) {
-      cuerpo = [
-        'Te cuento lo que tengo disponible hoy:',
-        '',
-        ...lineas,
-        '',
-        'Respóndeme con el producto y la cantidad que quieres y te lo dejo apartado.',
-      ];
-    }
-
-    this.mensaje.set(cuerpo.length
-      ? ['¡Hola! Espero que estés muy bien 😊', '', ...cuerpo, '', 'Combustible dulce para el turno de noche 🌙⛽'].join('\n')
+    // Mensaje corto, sin líneas en blanco: saludo, lo disponible con su valor, oferta y cierre
+    this.mensaje.set(lineas.length
+      ? [
+          '¡Hola! Espero que estés muy bien 😊',
+          'Te cuento que hoy tengo disponible:',
+          ...lineas,
+          'Si gustas te guardo la cantidad que desees.',
+          'Combustible dulce para el turno de noche 🌙⛽',
+        ].join('\n')
       : '');
     this.mensajeEditado.set(false);
     this.guardarEstadoEnvio();
